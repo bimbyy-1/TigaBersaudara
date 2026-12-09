@@ -42,8 +42,8 @@ const products = [
   },
   {
     id: 4,
-    name: "Shampoo",
-    category: "Perawatan",
+    name: "Tepung Segitiga",
+    category: "Tepung",
     price: 22000,
     unit: "renceng",
     image: "/images/tepung-segitiga.jpg"
