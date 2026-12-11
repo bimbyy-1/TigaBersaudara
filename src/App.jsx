@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   ShoppingCart,
@@ -10,67 +9,151 @@ import {
   X,
   Store,
   ShoppingBag,
-  Menu
+  Menu,
+  ChevronLeft,
+  ChevronRight,
+  PhoneCall
 } from "lucide-react";
 
 const ADMIN_WA = "6281357000635";
+const ADMIN_WA_DISPLAY = "0813-5700-0635";
 
 const products = [
   {
     id: 1,
-    name: "Beras Premium",
+    name: "Beras Lahap",
     category: "Beras",
-    price: 72000,
+    price: 83000,
     unit: "5 kg",
     image: "/images/beras.jpg"
   },
   {
     id: 2,
+    name: "Beras Mentari",
+    category: "Beras",
+    price: 83000,
+    unit: "5 kg",
+    image: "/images/beras-mentari.jpeg"
+  },
+  {
+    id: 3,
     name: "Minyak Goreng",
     category: "Minyak",
-    price: 18000,
+    price: 42000,
     unit: "2 liter",
     image: "/images/minyak-goreng.jpg"
   },
   {
-    id: 3,
+    id: 4,
     name: "Gula Pasir",
     category: "Gula",
-    price: 17000,
+    price: 20000,
     unit: "1 kg",
     image: "/images/gula-pasir.jpg"
   },
   {
-    id: 4,
+    id: 5,
+    name: "Tepung Panir",
+    category: "Tepung",
+    price: 17000,
+    unit: "200 gr",
+    image: "/images/panir-sakti.jpeg"
+  },
+  {
+    id: 6,
     name: "Tepung Segitiga",
     category: "Tepung",
-    price: 22000,
-    unit: "renceng",
+    price: 12500,
+    unit: "1 kg",
     image: "/images/tepung-segitiga.jpg"
   },
   {
-    id: 5,
+    id: 7,
+    name: "Tepung Tani",
+    category: "Tepung",
+    price: 13000,
+    unit: "1 kg",
+    image: "/images/tepung-tani.jpeg"
+  },
+  {
+    id: 8,
+    name: "Tepung Maizena",
+    category: "Tepung",
+    price: 6500,
+    unit: "100 gr",
+    image: "/images/tepung-maizena.jpeg"
+  },
+  {
+    id: 9,
+    name: "Tepung Ketan",
+    category: "Tepung",
+    price: 23000,
+    unit: "500 gr",
+    image: "/images/tepung-ketan.jpeg"
+  },
+  {
+    id: 10,
     name: "Kopi Bubuk",
     category: "Minuman",
-    price: 14000,
+    price: 24000,
     unit: "pcs",
     image: "/images/kopi-bubuk.jpg"
   },
   {
-    id: 6,
-    name: "Bumbu Instan",
+    id: 11,
+    name: "Bumbu Racik",
     category: "Bumbu",
-    price: 5000,
-    unit: "per sachet",
+    price: 18000,
+    unit: "renteng",
     image: "/images/bumbu-instan.jpg"
   },
   {
-    id: 7,
+    id: 12,
     name: "Mie Instan",
     category: "Makanan",
     price: 3500,
     unit: "pcs",
     image: "/images/mie-instan.jpg"
+  },
+  {
+    id: 13,
+    name: "Mie Eko",
+    category: "Makanan",
+    price: 12000,
+    unit: "pcs",
+    image: "/images/eko-mie.jpeg"
+  },
+  {
+    id: 14,
+    name: "Mie Dara",
+    category: "Makanan",
+    price: 3500,
+    unit: "pcs",
+    image: "/images/mie-dara.jpeg"
+  },
+  {
+    id: 15,
+    name: "Shampo Head and Shoulders",
+    category: "Perawatan",
+    price: 10500,
+    unit: "renteng",
+    image: "/images/shampo-hs.jpeg"
+  },
+  {
+    id: 16,
+    name: "Shampo Lifebuoy",
+    category: "Perawatan",
+    price: 5500,
+    unit: "renteng",
+    image: "/images/shampo-lifebuoy.jpeg"
+  },
+  {
+    id: 17,
+    name: "Shampo Rejoice",
+    category: "Perawatan",
+    price: 10500,
+    unit: "renteng",
+    image: "/images/shampo-rejoice.jpeg"
   }
 ];
 
@@ -94,6 +177,9 @@ function App() {
   const [category, setCategory] = useState("Semua");
   const [showCart, setShowCart] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const totalSlides = 2;
 
   useEffect(() => {
     localStorage.setItem("ttb-cart", JSON.stringify(cart));
@@ -194,6 +280,18 @@ function App() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const adminChatUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(
+    "Halo Admin Tiga Bersaudara, saya ingin bertanya mengenai stok/pesanan."
+  )}`;
+
+  const prevSlide = () => {
+    setActiveSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const nextSlide = () => {
+    setActiveSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+  };
+
   return (
     <>
       <div className="topbar">
@@ -238,42 +336,125 @@ function App() {
         </div>
       </header>
 
-      <section className="hero" id="home">
-        <div className="container hero-content">
+      {/* HERO SLIDER: KEBUTUHAN HARIAN LEBIH MUDAH + SLIDE HUBUNGI ADMIN */}
+      <section className="hero hero-slider" id="home">
+        <button
+          type="button"
+          className="hero-arrow hero-arrow-left"
+          onClick={prevSlide}
+          aria-label="Slide sebelumnya"
+        >
+          <ChevronLeft size={20} />
+        </button>
 
-          <div className="hero-text">
-            <span className="badge">TOKO SEMBAKO PILIHAN KELUARGA</span>
+        {/* SLIDE 1: KEBUTUHAN HARIAN LEBIH MUDAH */}
+        <div className={`hero-slide ${activeSlide === 0 ? "active" : ""}`}>
+          <div className="container hero-content">
+            <div className="hero-text">
+              <span className="badge">TOKO SEMBAKO PILIHAN KELUARGA</span>
 
-            <h1>
-              Kebutuhan Harian,
-              <span> Lebih Mudah di Sini.</span>
-            </h1>
+              <h1>
+                Kebutuhan Harian,
+                <span> Lebih Mudah di Sini.</span>
+              </h1>
 
-            <p>
-              Temukan berbagai kebutuhan rumah tangga
-              dengan harga terjangkau. Belanja praktis
-              dan pesan langsung melalui WhatsApp!
-            </p>
+              <p>
+                Temukan berbagai kebutuhan rumah tangga
+                dengan harga terjangkau. Belanja praktis
+                dan pesan langsung melalui WhatsApp!
+              </p>
 
-            <a href="#produk" className="primary-button">
-              Mulai Belanja →
-            </a>
-          </div>
+              <a href="#produk" className="primary-button">
+                Mulai Belanja →
+              </a>
+            </div>
 
-          <div className="hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
-              alt="Berbagai kebutuhan sembako"
-            />
-            <div className="floating-card">
-              <ShoppingBag size={25} />
-              <div>
-                <strong>Belanja Praktis</strong>
-                <small>Pesan dari rumah</small>
+            <div className="hero-image">
+              <img
+                src="images/gambar-sembako.jpeg"
+                alt="Berbagai kebutuhan sembako"
+              />
+              <div className="floating-card">
+                <ShoppingBag size={25} />
+                <div>
+                  <strong>Belanja Praktis</strong>
+                  <small>Pesan dari rumah</small>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
+        {/* SLIDE 2: HUBUNGI ADMIN */}
+        <div
+          className={`hero-slide admin-hero-slide ${
+            activeSlide === 1 ? "active" : ""
+          }`}
+        >
+          <div className="container hero-content">
+            <div className="hero-text">
+              <span className="badge admin-badge">BANTUAN &amp; PESANAN LANGSUNG</span>
+
+              <h1>
+                Hubungi Admin,
+                <span> Tanya Stok Lebih Mudah.</span>
+              </h1>
+
+              <p>
+                Butuh bantuan memilih produk, cek ketersediaan barang,
+                atau konfirmasi pesanan? Chat langsung admin Tiga Bersaudara
+                via WhatsApp.
+              </p>
+
+              <a
+                href={adminChatUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="admin-contact-button"
+              >
+                <MessageCircle size={19} />
+                Hubungi Admin WhatsApp
+              </a>
+            </div>
+
+            <div className="hero-image">
+              <img
+                src="images/chat.jpeg"               
+                alt="Layanan pelanggan Toko Tiga Bersaudara"
+              />
+              <div className="floating-card">
+                <PhoneCall size={25} />
+                <div>
+                  <strong>Respon Cepat Admin</strong>
+                  <small>WA: {ADMIN_WA_DISPLAY}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="hero-arrow hero-arrow-right"
+          onClick={nextSlide}
+          aria-label="Slide berikutnya"
+        >
+          <ChevronRight size={20} />
+        </button>
+
+        <div className="hero-dots" role="tablist" aria-label="Pilih slide hero">
+          <button
+            type="button"
+            className={activeSlide === 0 ? "active" : ""}
+            onClick={() => setActiveSlide(0)}
+            aria-label="Slide 1: Kebutuhan Harian Lebih Mudah"
+          />
+          <button
+            type="button"
+            className={activeSlide === 1 ? "active" : ""}
+            onClick={() => setActiveSlide(1)}
+            aria-label="Slide 2: Hubungi Admin"
+          />
         </div>
       </section>
 
@@ -350,7 +531,6 @@ function App() {
                     e.currentTarget.parentElement.classList.add("image-error");
                   }}
                 />
-                <span className="product-label">Produk Pilihan</span>
               </div>
 
               <div className="product-info">
@@ -376,18 +556,6 @@ function App() {
                     <Plus size={17} />
                     Keranjang
                   </button>
-
-                  <button
-                    className="buy-button"
-                    onClick={() =>
-                      sendWhatsApp([
-                        { ...product, qty: 1 }
-                      ])
-                    }
-                  >
-                    <MessageCircle size={17} />
-                    Pesan
-                  </button>
                 </div>
               </div>
 
@@ -401,25 +569,6 @@ function App() {
           </div>
         )}
 
-      </section>
-
-      <section className="contact-banner">
-        <div className="container banner-content">
-          <div>
-            <span>ADA YANG INGIN DITANYAKAN?</span>
-            <h2>Hubungi Admin Kami!</h2>
-            <p>Kami siap membantu kebutuhan belanjamu.</p>
-          </div>
-
-          <a
-            href={`https://wa.me/${ADMIN_WA}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={20} />
-            Chat WhatsApp
-          </a>
-        </div>
       </section>
 
       <section className="about-section container" id="tentang">
@@ -441,7 +590,7 @@ function App() {
         <div className="container footer-content">
           <h3>Tiga Bersaudara</h3>
           <p>© 2026 Tiga Bersaudara. All Rights Reserved.</p>
-          <p>WhatsApp: 0813 5700 0635</p>
+          <p>WhatsApp: {ADMIN_WA_DISPLAY}</p>
         </div>
       </footer>
 
